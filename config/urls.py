@@ -17,12 +17,9 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 
+
 urlpatterns = [
     path("admin/", admin.site.urls),
-
-    # Core application
     path("", include("apps.core.urls")),
-
-    # Payments application
     path("payments/", include("apps.payments.urls")),
 ]

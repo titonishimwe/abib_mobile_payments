@@ -1,8 +1,5 @@
-from django.http import HttpResponse
+from django.shortcuts import render
 
 
 def home(request):
-    return HttpResponse(
-        "<h1>Welcome to ABIB Mobile Payments</h1>"
-        "<p>Learn MTN and Airtel Money integration with Django.</p>"
-    )
+    return render(request, "core/home.html")

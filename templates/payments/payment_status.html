@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Payment Status | ABIB Mobile Payments{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-7">
+
+        <div class="card shadow-sm">
+            <div class="card-body p-4 text-center">
+
+                <h2 class="mb-3">
+                    Payment Request Created
+                </h2>
+
+                <div class="alert alert-warning">
+                    Your payment has not yet been sent
+                    to the mobile money provider.
+                </div>
+
+                <p class="text-muted">
+                    This is a learning placeholder.
+                    Flutterwave integration comes in later lessons.
+                </p>
+
+                <hr>
+
+                <div class="text-start">
+
+                    <p>
+                        <strong>Reference:</strong>
+                        {{ payment.reference }}
+                    </p>
+
+                    <p>
+                        <strong>Customer:</strong>
+                        {{ payment.customer_name }}
+                    </p>
+
+                    <p>
+                        <strong>Phone:</strong>
+                        {{ payment.phone_number }}
+                    </p>
+
+                    <p>
+                        <strong>Provider:</strong>
+                        {{ payment.get_provider_display }}
+                    </p>
+
+                    <p>
+                        <strong>Amount:</strong>
+                        {{ payment.amount }} {{ payment.currency }}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        <span class="badge bg-warning text-dark">
+                            {{ payment.get_status_display }}
+                        </span>
+                    </p>
+
+                </div>
+
+                <a href="{% url 'core:home' %}"
+                   class="btn btn-primary mt-3">
+                    Return Home
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
