@@ -55,6 +55,7 @@ class PaymentAdmin(admin.ModelAdmin):
         "customer_name",
         "customer_email",
         "phone_number",
+        "order_id",
         "transaction_id",
     )
 
@@ -62,6 +63,7 @@ class PaymentAdmin(admin.ModelAdmin):
 
     readonly_fields = (
         "reference",
+        "order_id",
         "amount",
         "currency",
         "provider",
@@ -69,6 +71,7 @@ class PaymentAdmin(admin.ModelAdmin):
         "status",
         "gateway_status",
         "transaction_id",
+        "authorization_url",
         "created_at",
         "updated_at",
         "completed_at",
@@ -80,6 +83,7 @@ class PaymentAdmin(admin.ModelAdmin):
             {
                 "fields": (
                     "reference",
+                    "order_id",
                     "status",
                 )
             },
@@ -110,6 +114,7 @@ class PaymentAdmin(admin.ModelAdmin):
                 "fields": (
                     "gateway_status",
                     "transaction_id",
+                    "authorization_url",
                 )
             },
         ),

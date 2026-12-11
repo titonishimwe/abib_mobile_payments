@@ -11,6 +11,8 @@ from .exceptions import (
 )
 
 
+
+
 class FlutterwaveClient:
     """
     Low-level client for communicating with Flutterwave API v3.
@@ -44,6 +46,59 @@ class FlutterwaveClient:
         try:
             response = self.session.get(
                 url,
+                timeout=self.timeout,
+            )
+
+        except requests.Timeout as exc:
+            raise FlutterwaveTimeoutError(
+                "Flutterwave request timed out."
+            ) from exc
+
+        except requests.ConnectionError as exc:
+            raise FlutterwaveConnectionError(
+                "Could not connect to Flutterwave."
+            ) from exc
+
+        try:
+            data = response.json()
+
+        except ValueError as exc:
+            raise FlutterwaveInvalidResponseError(
+                "Flutterwave returned an invalid JSON response."
+            ) from exc
+
+        if response.status_code == 401:
+            raise FlutterwaveAuthenticationError(
+                "Flutterwave rejected the API credentials."
+            )
+
+        if not response.ok:
+            message = data.get(
+                "message",
+                "Flutterwave API request failed."
+            )
+
+            raise FlutterwaveAPIError(
+                message=message,
+                status_code=response.status_code,
+                response_data=data,
+            )
+
+        return data
+
+
+
+    def post(self, endpoint, payload):
+        """
+        Send an authenticated POST request to Flutterwave.
+        """
+
+        url = f"{self.base_url}/{endpoint.lstrip('/')}"
+
+        try:
+            response = self.session.post(
+                url,
+                json=payload,
                 timeout=self.timeout,
             )
 

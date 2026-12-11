@@ -15,15 +15,27 @@
                     Payment Request Created
                 </h2>
 
-                <div class="alert alert-warning">
-                    Your payment has not yet been sent
-                    to the mobile money provider.
-                </div>
+                {% if payment.status == "PENDING" %}
+                    <p>Your payment request is waiting for initiation or confirmation.</p>
 
-                <p class="text-muted">
-                    This is a learning placeholder.
-                    Flutterwave integration comes in later lessons.
-                </p>
+                {% elif payment.status == "PROCESSING" %}
+                    <p>Your payment request has been initiated.</p>
+                    <p>Please follow the authorization instructions to continue.</p>
+
+                    {% if payment.authorization_url %}
+                        <p>
+                            <a href="{{ payment.authorization_url }}"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Continue to payment authorization
+                            </a>
+                        </p>
+                    {% endif %}
+
+                {% elif payment.status == "FAILED" %}
+                    <p>Your payment initiation was rejected or failed.</p>
+
+                {% endif %}
 
                 <hr>
 

@@ -46,10 +46,18 @@ def normalize_rwanda_phone(phone):
 
 def get_phone_provider_prefix(phone):
     """
-    Return the first three digits of a normalized
-    Rwandan mobile number.
+    Return the local three-digit network prefix of a
+    Rwandan mobile number, e.g. "078" for +250788123456.
     """
 
     normalized_phone = normalize_rwanda_phone(phone)
 
-    return normalized_phone[4:7]
+    # normalized_phone is "+2507XXXXXXXX"; the local prefix
+    # is "0" followed by the first two national digits.
+    return f"0{normalized_phone[4:6]}"
+
+
+
+def generate_order_id():
+    random_part = secrets.token_hex(8).upper()
+    return f"ABIB-ORDER-{random_part}"

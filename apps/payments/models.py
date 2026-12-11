@@ -4,7 +4,7 @@ from django.db import models
 from django.db.models import Q
 from django.core.validators import MinValueValidator
 
-from .utils import generate_payment_reference
+from .utils import generate_order_id, generate_payment_reference
 
 
 class Payment(models.Model):
@@ -27,6 +27,18 @@ class Payment(models.Model):
         unique=True,
         default=generate_payment_reference,
         editable=False,
+    )
+
+    order_id = models.CharField(
+        max_length=50,
+        unique=True,
+        default=generate_order_id,
+        editable=False,
+    )
+
+    authorization_url = models.URLField(
+    blank=True,
+    default=""
     )
 
     # Customer information

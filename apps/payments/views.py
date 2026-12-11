@@ -4,6 +4,14 @@ from django.shortcuts import render, redirect, get_object_or_404
 from .forms import PaymentForm
 from .models import Payment, PaymentEvent
 
+from apps.payments.services.payment_service import (
+    initiate_mobile_money_payment,
+)
+
+from apps.payments.services.exceptions import (
+    FlutterwaveError,
+)
+
 
 def payment_form(request):
 
@@ -33,14 +41,32 @@ def payment_form(request):
                 },
             )
 
-            messages.success(
-                request,
-                "Your payment request has been created successfully."
-            )
+            if payment.provider == Payment.Provider.MTN:
+                try:
+                    initiate_mobile_money_payment(payment)
+
+                    messages.success(
+                        request,
+                        "Your MTN payment request was sent. "
+                        "Please follow the authorization instructions."
+                    )
+
+                except FlutterwaveError:
+                    messages.warning(
+                        request,
+                        "We could not confirm the payment initiation. "
+                        "Check the payment status before trying again."
+                    )
+
+            else:
+                messages.info(
+                    request,
+                    "Airtel initiation will be configured in Lesson 10."
+                )
 
             return redirect(
                 "payments:payment_status",
-                reference=payment.reference,
+                reference=payment.reference
             )
 
     else:
