@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 from pathlib import Path
+from decouple import config
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -128,3 +129,22 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # Payment limits (RWF)
 PAYMENT_MIN_AMOUNT = 100
 PAYMENT_MAX_AMOUNT = 5_000_000
+
+
+# Flutterwave configuration
+FLW_MODE = config("FLW_MODE", default="test")
+
+FLW_PUBLIC_KEY = config("FLW_PUBLIC_KEY", default="")
+
+FLW_SECRET_KEY = config("FLW_SECRET_KEY")
+
+FLW_API_BASE_URL = config(
+    "FLW_API_BASE_URL",
+    default="https://api.flutterwave.com/v3"
+)
+
+FLW_API_TIMEOUT = config(
+    "FLW_API_TIMEOUT",
+    default=20,
+    cast=int
+)
